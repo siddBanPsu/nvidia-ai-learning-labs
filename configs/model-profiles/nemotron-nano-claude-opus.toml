@@ -1,0 +1,24 @@
+profile_version = 1
+name = "Nemotron 3 Nano + Claude Opus 5 via OpenRouter"
+
+# OpenRouter exposes both models through one OpenAI-compatible endpoint. This
+# keeps the example to one credential while still demonstrating mixed vendors.
+[clients.openrouter]
+format = "openai_chat"
+base_url_env = "OPENROUTER_BASE_URL"
+api_key_env = "OPENROUTER_API_KEY"
+
+[roles.efficient]
+display_name = "Nemotron 3 Nano"
+client = "openrouter"
+model_id = "nvidia/nemotron-3-nano-30b-a3b"
+
+[roles.capable]
+display_name = "Claude Opus 5"
+client = "openrouter"
+model_id = "anthropic/claude-opus-5"
+
+[roles.classifier]
+display_name = "Nemotron 3 Nano"
+client = "openrouter"
+model_id = "nvidia/nemotron-3-nano-30b-a3b"
